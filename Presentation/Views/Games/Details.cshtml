@@ -1,0 +1,88 @@
+@model GameViewModel
+
+@{
+    ViewData["Title"] = "Detalhes do Jogo";
+}
+
+<h1>Detalhes do Jogo</h1>
+
+<div class="row">
+    <div class="col-md-4">
+        @if (!string.IsNullOrEmpty(Model.ImageUrl))
+        {
+            <img src="@Model.ImageUrl" class="img-fluid rounded shadow" alt="@Model.Title">
+        }
+        else
+        {
+            <div class="bg-secondary d-flex align-items-center justify-content-center rounded shadow" style="height: 400px;">
+                <span class="text-white" style="font-size: 100px;">🎮</span>
+            </div>
+        }
+    </div>
+    <div class="col-md-8">
+        <dl class="row">
+            <dt class="col-sm-4">@Html.DisplayNameFor(model => model.Title)</dt>
+            <dd class="col-sm-8"><h3>@Html.DisplayFor(model => model.Title)</h3></dd>
+            
+            <dt class="col-sm-4">@Html.DisplayNameFor(model => model.CategoryName)</dt>
+            <dd class="col-sm-8"><span class="badge bg-info fs-6">@Html.DisplayFor(model => model.CategoryName)</span></dd>
+            
+            <dt class="col-sm-4">@Html.DisplayNameFor(model => model.Description)</dt>
+            <dd class="col-sm-8">@Html.DisplayFor(model => model.Description)</dd>
+            
+            <dt class="col-sm-4">@Html.DisplayNameFor(model => model.Developer)</dt>
+            <dd class="col-sm-8">@Html.DisplayFor(model => model.Developer)</dd>
+            
+            <dt class="col-sm-4">@Html.DisplayNameFor(model => model.Publisher)</dt>
+            <dd class="col-sm-8">@Html.DisplayFor(model => model.Publisher)</dd>
+            
+            <dt class="col-sm-4">@Html.DisplayNameFor(model => model.Price)</dt>
+            <dd class="col-sm-8"><h4 class="text-success">@Html.DisplayFor(model => model.Price)</h4></dd>
+            
+            <dt class="col-sm-4">@Html.DisplayNameFor(model => model.Stock)</dt>
+            <dd class="col-sm-8">
+                @if (Model.Stock > 10)
+                {
+                    <span class="badge bg-success fs-6">@Model.Stock unidades</span>
+                }
+                else if (Model.Stock > 0)
+                {
+                    <span class="badge bg-warning fs-6">@Model.Stock unidades</span>
+                }
+                else
+                {
+                    <span class="badge bg-danger fs-6">Esgotado</span>
+                }
+            </dd>
+            
+            <dt class="col-sm-4">@Html.DisplayNameFor(model => model.ReleaseDate)</dt>
+            <dd class="col-sm-8">@Html.DisplayFor(model => model.ReleaseDate)</dd>
+            
+            <dt class="col-sm-4">@Html.DisplayNameFor(model => model.IsActive)</dt>
+            <dd class="col-sm-8">
+                @if (Model.IsActive)
+                {
+                    <span class="badge bg-success fs-6">Ativo</span>
+                }
+                else
+                {
+                    <span class="badge bg-secondary fs-6">Inativo</span>
+                }
+            </dd>
+            
+            <dt class="col-sm-4">@Html.DisplayNameFor(model => model.CreatedAt)</dt>
+            <dd class="col-sm-8">@Html.DisplayFor(model => model.CreatedAt)</dd>
+            
+            @if (Model.UpdatedAt.HasValue)
+            {
+                <dt class="col-sm-4">@Html.DisplayNameFor(model => model.UpdatedAt)</dt>
+                <dd class="col-sm-8">@Html.DisplayFor(model => model.UpdatedAt)</dd>
+            }
+        </dl>
+        
+        <div class="mt-4">
+            <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-warning">Editar</a>
+            <a asp-action="Index" class="btn btn-secondary">Voltar para Lista</a>
+        </div>
+    </div>
+</div>

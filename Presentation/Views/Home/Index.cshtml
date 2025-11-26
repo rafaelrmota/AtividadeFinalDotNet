@@ -1,0 +1,80 @@
+@model IEnumerable<GameViewModel>
+
+@{
+    ViewData["Title"] = "Loja de Jogos";
+}
+
+<div class="text-center mb-5">
+    <h1 class="display-4">Bem-vindo à GameStore! 🎮</h1>
+    <p class="lead">Os melhores jogos de video game você encontra aqui!</p>
+</div>
+
+<div class="row mb-4">
+    <div class="col-md-12">
+        <a asp-controller="Games" asp-action="Create" class="btn btn-primary">
+            <i class="bi bi-plus-circle"></i> Adicionar Novo Jogo
+        </a>
+        <a asp-controller="Categories" asp-action="Index" class="btn btn-secondary">
+            <i class="bi bi-list"></i> Gerenciar Categorias
+        </a>
+    </div>
+</div>
+
+@if (Model != null && Model.Any())
+{
+    <div class="row row-cols-1 row-cols-md-3 g-4">
+        @foreach (var game in Model)
+        {
+            <div class="col">
+                <div class="card h-100 shadow-sm">
+                    @if (!string.IsNullOrEmpty(game.ImageUrl))
+                    {
+                        <img src="@game.ImageUrl" class="card-img-top" alt="@game.Title" style="height: 300px; object-fit: cover;">
+                    }
+                    else
+                    {
+                        <div class="card-img-top bg-secondary d-flex align-items-center justify-content-center" style="height: 300px;">
+                            <span class="text-white fs-1">🎮</span>
+                        </div>
+                    }
+                    <div class="card-body">
+                        <h5 class="card-title">@game.Title</h5>
+                        <p class="card-text text-muted small">@game.Developer</p>
+                        <p class="card-text">
+                            @if (!string.IsNullOrEmpty(game.Description) && game.Description.Length > 100)
+                            {
+                                @game.Description.Substring(0, 100)@:...
+                            }
+                            else
+                            {
+                                @game.Description
+                            }
+                        </p>
+                        <div class="d-flex justify-content-between align-items-center">
+                            <span class="badge bg-info">@game.CategoryName</span>
+                            <span class="badge bg-success">Estoque: @game.Stock</span>
+                        </div>
+                    </div>
+                    <div class="card-footer">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <span class="h5 mb-0 text-success">@game.Price.ToString("C2")</span>
+                            <div class="btn-group">
+                                <a asp-controller="Games" asp-action="Details" asp-route-id="@game.Id" class="btn btn-sm btn-outline-primary">Detalhes</a>
+                                <a asp-controller="Games" asp-action="Edit" asp-route-id="@game.Id" class="btn btn-sm btn-outline-secondary">Editar</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+}
+else
+{
+    <div class="alert alert-info text-center" role="alert">
+        <h4 class="alert-heading">Nenhum jogo cadastrado</h4>
+        <p>Comece adicionando jogos à sua loja!</p>
+        <hr>
+        <a asp-controller="Games" asp-action="Create" class="btn btn-primary">Adicionar Primeiro Jogo</a>
+    </div>
+}
